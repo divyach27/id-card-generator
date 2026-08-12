@@ -150,7 +150,7 @@ export default function UploadStep({ onImageLoaded }: UploadStepProps) {
 
       {uploadState.status === 'error' && (
         <p className="font-mono text-xs text-[#E91E8C] px-1">
-          ⚠ {uploadState.message}
+          {uploadState.message}
         </p>
       )}
     </div>

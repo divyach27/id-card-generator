@@ -1,32 +1,35 @@
 /**
  * builderTitles.ts
- * Pool of fun builder titles randomly assigned to each card.
+ * Pool of fun, cheeky builder titles randomly assigned to each card.
+ * Tone: confident, hacker-culture, a little irreverent.
  */
 
 export const BUILDER_TITLES = [
+  'Ships Fast, Breaks Nothing (Usually)',
   'Serial Shipper',
   'Vibe Architect',
-  'Full-Stack Chaos',
+  'Full-Stack Chaos Agent',
   'Prompt Whisperer',
   'Side-Project Hoarder',
-  'Token Economist',
   'Localhost Hero',
   'Demo-Day Survivor',
   'Edge-Case Enthusiast',
-  'Idea Executor',
-  'Async All The Way',
-  'Zero-to-One Enjoyer',
   '3 AM Deployer',
+  'Zero-to-One Enjoyer',
   'Terminal Dweller',
   'Context-Window Pusher',
-  'Type-Safe Maximalist',
   'YOLO Releaser',
-  'Scope Creep Champ',
-  'Hackathon Regular',
-  'Ship It, Figure It Out',
-];
+  'Scope Creep Champion',
+  'Compiles on First Try™',
+  'git push --force Advocate',
+  'Chief Overthinking Officer',
+  'Duct-Tape Architect',
+  'Built Different (Literally)',
+] as const;
 
-/** Returns a deterministic title based on a seed string (e.g. name) */
+export type BuilderTitle = (typeof BUILDER_TITLES)[number];
+
+/** Returns a deterministic title based on a seed string (e.g. name + role). */
 export function getTitleForSeed(seed: string): string {
   let hash = 0;
   for (let i = 0; i < seed.length; i++) {
@@ -35,7 +38,7 @@ export function getTitleForSeed(seed: string): string {
   return BUILDER_TITLES[hash % BUILDER_TITLES.length];
 }
 
-/** Returns a random title */
+/** Returns a random title. */
 export function getRandomTitle(): string {
   return BUILDER_TITLES[Math.floor(Math.random() * BUILDER_TITLES.length)];
 }
