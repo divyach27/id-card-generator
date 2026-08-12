@@ -31,6 +31,8 @@ export default function UploadStep({ onImageLoaded }: UploadStepProps) {
         // Step 1 – HEIC conversion
         if (isHeic(file)) {
           setUploadState({ status: 'converting' });
+          // Yield to main thread to allow React to paint the "converting" UI state
+          await new Promise((resolve) => setTimeout(resolve, 50));
           blob = await convertHeic(file);
         } else {
           setUploadState({ status: 'loading' });
